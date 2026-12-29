@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#15120f"><meta name="description" content="An interactive burger-first concept for CRAVE Anna Nagar."><title>CRAVE | After Dark — Anna Nagar</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="nav"><a href="#" class="brand" aria-label="Crave home">crave<span>.</span></a><nav><a href="#stack">The stack</a><a href="#menu">Explore</a><a href="#ask">Ask AI</a><a href="#visit">Find us</a></nav><a class="nav-cta" href="#bag">Cart · <span id="count">0</span></a></header>
+<main>
+<section class="hero" id="stack">
+<div class="hero-copy"><div class="location"><i></i> ANNA NAGAR / CHENNAI</div><h1>CRAVINGS<br>DON'T<br><em>SLEEP.</em></h1><p>Big patties. Melty cheese. Nothing dainty about these bites.</p><a href="#menu" class="button">Explore the cravings</a><div class="tiny">A late-night burger experience.</div></div>
+<div class="stage" id="stage"><div class="stage-glow"></div><div class="ghost">CRAVE</div><canvas id="burger" tabindex="0" aria-label="Interactive 3D burger. Drag or use left and right arrow keys to rotate."></canvas><div class="sticker"><span>DOUBLE</span><b>STACK</b><span>ENERGY</span></div><div class="stage-top"><span>THE BURGER LAB</span><span>LIVE 3D <i></i></span></div><div class="layer-labels" id="layerLabels"><span>Brioche crown</span><span>Sauce</span><span>Cheddar</span><span>Patty</span><span>Cheddar</span><span>Patty</span><span>Sauce</span><span>Toasted base</span></div><div class="stage-control"><div class="drag-tip">↔ Drag to rotate</div><button id="explode" aria-pressed="false">Separate layers <span>＋</span></button><button id="reset" aria-label="Reset model view">↻</button></div><div id="fallback" hidden>3D needs WebGL. Explore the burger ideas below.</div></div>
+<div class="hero-index"><strong id="modelName">THE DOUBLE STACK</strong><span>Interactive ingredient concept</span></div>
+</section>
+<div class="ticker"><div>SMASH THE CRAVING <b>✳</b> FROM THE GRILL TO THE STREETS <b>✳</b> CHENNAI AFTER DARK <b>✳</b> SMASH THE CRAVING <b>✳</b> FROM THE GRILL TO THE STREETS <b>✳</b></div></div>
+<section class="menu" id="menu"><div class="section-heading"><p>WHAT ARE YOU CRAVING?</p><h2>GOOD FOOD.<br><em>BAD HABITS.</em></h2><small>Demo menu · Sample prices in INR. No real orders or payments.</small></div><div class="menu-grid">
+<article class="menu-card chosen" data-model="0"><div class="food-vis"><div class="mini-burger"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="card-body"><div><span class="kind">BURGER LAB</span><h3>Double Stack</h3><p>Double beef patty, cheddar and a toasted bun.</p></div><button class="select-model" aria-label="View Double Stack in 3D">View in 3D</button></div></article>
+<article class="menu-card" data-model="1"><div class="food-vis hot"><div class="mini-burger chicken"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="card-body"><div><span class="kind">BURGER LAB</span><h3>Heat Seeker</h3><p>Crispy chicken, pickles and a fiery sauce concept.</p></div><button class="select-model" aria-label="View Heat Seeker in 3D">View in 3D</button></div></article>
+<article class="menu-card sides"><div class="food-vis fries"><div class="fry-box"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><div>crave.</div></div></div><div class="card-body"><div><span class="kind">MORE CRAVINGS</span><h3>Loaded Fries</h3><p>Golden fries topped with cheese and house sauce.</p></div><a href="#visit" class="side-link">Find CRAVE</a></div></article>
+</div></section>
+<section id="ask" aria-labelledby="ask-title">
+  <div class="ask-card">
+    <div class="ask-top"><h2 id="ask-title">ASK <em>CRAVE.</em></h2><span>LOCAL AI  /  LLAMA 3.2</span></div>
+    <form id="ask-form">
+      <label for="prompt">Ask a question about the menu or try your own prompt.</label>
+      <textarea id="prompt" rows="2" required maxlength="1000">Which burger costs less than ₹250?</textarea>
+      <div class="ask-actions"><small>Each question starts fresh. Check prices against the menu.</small>
+      <button class="button" id="send" type="submit">Send prompt ↗</button></div>
+    </form>
+    <output id="answer" for="prompt" aria-live="polite"></output>
+  </div>
+</section>
+<section id="bag">
+  <div class="bag-head"><h2>YOUR <em>CART.</em></h2><a href="#menu">↑ Menu</a></div>
+  <p id="notice" role="status">Loading your cart…</p>
+  <div id="items"></div>
+  <div class="bag-head"><strong id="total">Total ₹0</strong><button class="button" id="checkout" disabled>Place demo order</button></div>
+  <details id="history"><summary>Order history</summary><div id="receipts"></div></details>
+  <details><summary>API activity</summary><pre id="activity"></pre><a href="/docs" target="_blank">Open Swagger docs ↗</a></details>
+</section>
+<section class="visit" id="visit"><div><p class="eyebrow">CHENNAI, WE'RE HUNGRY.</p><h2>THE NIGHT<br>IS <em>YOURS.</em></h2><p>Make your next food run to CRAVE Anna Nagar.</p></div><div class="visit-box"><h3>CRAVE ANNA NAGAR</h3><p>C37, 2nd Avenue, AF Block, Anna Nagar West, Chennai – 600040</p><p>Check current opening hours before you head out.</p><a class="button" href="https://www.google.com/maps/search/?api=1&query=Crave%20C37%202nd%20Avenue%20Anna%20Nagar%20Chennai" target="_blank" rel="noopener">Get directions</a></div></section>
+</main><footer><a class="brand" href="#">crave<span>.</span></a><div>Independent website concept · Not an official ordering site</div><a href="#stack">Back to top</a></footer><script src="burger.js"></script>
+<script src="orders.js"></script></body></html>
