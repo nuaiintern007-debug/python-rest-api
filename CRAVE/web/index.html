@@ -1,7 +1,32 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#15120f"><meta name="description" content="An interactive burger-first concept for CRAVE Anna Nagar."><title>CRAVE | After Dark — Anna Nagar</title><link rel="stylesheet" href="style.css"></head>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#15120f"><meta name="description" content="An interactive burger-first concept for CRAVE Anna Nagar."><title>CRAVE | After Dark — Anna Nagar</title><link rel="stylesheet" href="style.css">
+<style>
+header.nav {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;height:auto}
+.nav .account-actions {display:flex;align-items:center;gap:clamp(12px,1.6vw,26px);white-space:nowrap}
+.account-actions .account-link,.account-actions #signOut {font:inherit;font-weight:700;font-size:16px;color:#fff1db;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.account-actions #signOut {background:none;border:0;padding:0;cursor:pointer;color:#ff8058}
+.account-actions .account-link:hover,.account-actions #signOut:hover {text-decoration:underline;text-underline-offset:5px}
+#signOut:disabled {opacity:.65;cursor:wait}
+#signOutError:not(:empty) {flex-basis:100%;text-align:right;color:#ffb49a;font-size:15px}
+@media(max-width:1050px){header.nav nav {order:3;flex-basis:100%;justify-content:center}}
+@media(max-width:650px){
+header.nav {gap:4px 12px;padding-block:10px}
+.nav .account-actions {flex:1 1 100%;justify-content:space-between;gap:8px}
+.account-actions .account-link,.account-actions #signOut,.account-actions .nav-cta {font-size:14px}
+.account-actions .nav-cta {padding:10px 12px}
+}
+</style></head>
 <body>
-<header class="nav"><a href="#" class="brand" aria-label="Crave home">crave<span>.</span></a><nav><a href="#stack">The stack</a><a href="#menu">Explore</a><a href="#ask">Ask AI</a><a href="#visit">Find us</a></nav><a class="nav-cta" href="#bag">Cart · <span id="count">0</span></a></header>
+<header class="nav">
+<a href="#" class="brand" aria-label="Crave home">crave<span>.</span></a>
+<nav><a href="#stack">The stack</a><a href="#menu">Explore</a><a href="#ask">Ask AI</a><a href="#visit">Find us</a></nav>
+<div class="account-actions">
+  <a class="account-link" href="/account.html">My Account</a>
+  <button type="button" id="signOut">Log out</button>
+  <a class="nav-cta" href="#bag">Cart · <span id="count">0</span></a>
+</div>
+<div id="signOutError" role="alert" hidden></div>
+</header>
 <main>
 <section class="hero" id="stack">
 <div class="hero-copy"><div class="location"><i></i> ANNA NAGAR / CHENNAI</div><h1>CRAVINGS<br>DON'T<br><em>SLEEP.</em></h1><p>Big patties. Melty cheese. Nothing dainty about these bites.</p><a href="#menu" class="button">Explore the cravings</a><div class="tiny">A late-night burger experience.</div></div>
@@ -35,5 +60,30 @@
   <details><summary>API activity</summary><pre id="activity"></pre><a href="/docs" target="_blank">Open Swagger docs ↗</a></details>
 </section>
 <section class="visit" id="visit"><div><p class="eyebrow">CHENNAI, WE'RE HUNGRY.</p><h2>THE NIGHT<br>IS <em>YOURS.</em></h2><p>Make your next food run to CRAVE Anna Nagar.</p></div><div class="visit-box"><h3>CRAVE ANNA NAGAR</h3><p>C37, 2nd Avenue, AF Block, Anna Nagar West, Chennai – 600040</p><p>Check current opening hours before you head out.</p><a class="button" href="https://www.google.com/maps/search/?api=1&query=Crave%20C37%202nd%20Avenue%20Anna%20Nagar%20Chennai" target="_blank" rel="noopener">Get directions</a></div></section>
-</main><footer><a class="brand" href="#">crave<span>.</span></a><div>Independent website concept · Not an official ordering site</div><a href="#stack">Back to top</a></footer><script src="burger.js"></script>
+</main><footer><a class="brand" href="#">crave<span>.</span></a><div>Independent website concept · Not an official ordering site</div><a href="#stack">Back to top</a></footer>
+<script>
+(() => {
+  const button = document.getElementById('signOut');
+  const error = document.getElementById('signOutError');
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    button.textContent = 'Logging out…';
+    error.hidden = true;
+    try {
+      const response = await fetch('/logout', {method:'POST', credentials:'same-origin'});
+      if (!response.ok) throw new Error('Logout failed');
+      window.location.replace('/account.html');
+    } catch {
+      error.textContent = 'Could not confirm logout. Check the server and try again.';
+      error.hidden = false;
+      button.disabled = false;
+      button.textContent = 'Log out';
+    }
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) window.location.reload();
+  });
+})();
+</script>
+<script src="burger.js"></script>
 <script src="orders.js"></script></body></html>

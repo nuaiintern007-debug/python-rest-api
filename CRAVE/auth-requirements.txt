@@ -1,0 +1,6 @@
+fastapi>=0.115,<1
+pydantic>=2,<3
+uvicorn
+mysql-connector-python>=9
+pwdlib[argon2]>=0.2
+email-validator>=2

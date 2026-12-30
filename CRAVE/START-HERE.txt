@@ -1,0 +1,36 @@
+CRAVE | Windows local demo
+Merge these files into your existing CRAVE folder. Keep web/index.html,
+assistant_api.py and your existing requirements. The original main.py
+and crave.db stay untouched. Run in your active venv from C:\python-rest-api:
+
+Set-Location .\CRAVE
+python -m pip install -r auth-requirements.txt
+python setup_crave.py
+python -m uvicorn crave_app:app --host 127.0.0.1 --port 8000
+
+Setup requires your existing crave_db.users table. It uses root once to
+grant SELECT and INSERT to crave_app@localhost. It stores the generated
+app password in %USERPROFILE%\.crave-local\mysql-password. Keep it private.
+If the MySQL account already exists with a different password the setup
+will fail the final login check. It does not reset existing credentials.
+
+Visit http://127.0.0.1:8000/account.html and create an account. Log in
+to open the original menu. Return to /account.html to log out. Optional:
+add <a href="/account.html">My account</a> inside your index.html navigation.
+Use the same hostname throughout. Run one worker locally. Login sessions
+expire in two hours or on restart. Local demo only. To restart, run only
+the uvicorn command from CRAVE. Old shared orders are not migrated.
+Each user ID gets a separate orders file in .crave-local. If you recreate
+the MySQL database, archive these files before reusing IDs.
+
+Workbench verification:
+SELECT user_id, username, email, created_at FROM crave_db.users;
+
+Postman: use http://127.0.0.1:8000 and keep cookies enabled.
+POST /register JSON {"username":"demo_user","email":"demo_user@example.com","password":"change-this-demo-password"}
+POST /login JSON {"username":"demo_user","password":"change-this-demo-password"}
+GET /me should return your account.
+POST /cart JSON {"id":1,"quantity":2}
+POST /orders with no body should total 598.
+GET /orders shows your orders.
+POST /logout with no body, then GET /me should return 401.
